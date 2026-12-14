@@ -70,6 +70,8 @@
 
         <x-lms.header-streak-widget />
 
+        <x-lms.seasonal-toggle variant="lms" />
+
                 <button @click="darkMode = !darkMode"
             class="w-9 h-9 rounded-xl border border-[#e8e2d9] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center text-xs transition-colors btn-tactile cursor-pointer">
             <i class="fa-solid pointer-events-none"

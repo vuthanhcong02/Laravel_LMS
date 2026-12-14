@@ -30,6 +30,7 @@
 
 <body class="bg-slate-900 text-slate-100 font-display overflow-hidden">
     @yield('content')
+    <x-lms.seasonal-overlay />
     @stack('scripts')
 </body>
 

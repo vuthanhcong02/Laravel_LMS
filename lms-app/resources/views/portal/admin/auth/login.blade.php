@@ -147,5 +147,6 @@
             </div>
         </div>
     </div>
+    <x-lms.seasonal-overlay />
 </body>
 </html>

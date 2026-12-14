@@ -116,6 +116,7 @@
         </nav>
         <!-- Auth and Mobile menu triggers -->
         <div class="flex items-center gap-3">
+            <x-lms.seasonal-toggle variant="public" />
             <!-- Theme Toggle Button -->
             <button x-data="{ isDark: document.documentElement.classList.contains('dark') }"
                 @click="

@@ -48,6 +48,7 @@ import teacherQuizResults from './alpine/components/teacher-quiz-results.js';
 import teacherScheduleModal from './alpine/components/teacher-schedule-modal.js';
 import { filePreviewModal, fileUploadPreview } from './alpine/components/file-preview.js';
 import copyLinkButton from './alpine/components/copy-link-button.js';
+import { seasonalStore, seasonalCanvas, seasonalToggle, seasonalScene } from './alpine/components/seasonal-effect.js';
 
 window.customFlashcardApp = customFlashcardApp;
 window.flashcardApp = flashcardApp;
@@ -60,6 +61,24 @@ window.gamificationLeaderboard = gamificationLeaderboard;
 window.filePreviewModal = filePreviewModal;
 window.fileUploadPreview = fileUploadPreview;
 window.copyLinkButton = copyLinkButton;
+window.seasonalCanvas = seasonalCanvas;
+window.seasonalToggle = seasonalToggle;
+window.seasonalScene = seasonalScene;
+
+const registerSeasonalEffect = (alpineInstance) => {
+    if (!alpineInstance) return;
+
+    if (!alpineInstance.store('seasonal')) {
+        alpineInstance.store('seasonal', seasonalStore);
+    }
+    alpineInstance.data('seasonalCanvas', seasonalCanvas);
+    alpineInstance.data('seasonalToggle', seasonalToggle);
+    alpineInstance.data('seasonalScene', seasonalScene);
+};
+
+document.addEventListener('alpine:init', () => {
+    registerSeasonalEffect(window.Alpine);
+});
 
 
 if (!window.Alpine) {
@@ -111,9 +130,27 @@ if (!window.Alpine) {
     Alpine.data('filePreviewModal', filePreviewModal);
     Alpine.data('fileUploadPreview', fileUploadPreview);
     Alpine.data('copyLinkButton', copyLinkButton);
+    registerSeasonalEffect(Alpine);
 
     Alpine.start();
 
+} else {
+    registerSeasonalEffect(window.Alpine);
+
+    const mountMissedSeasonalNodes = () => {
+        if (!window.Alpine || typeof window.Alpine.initTree !== 'function') return;
+        document.querySelectorAll('[data-seasonal-root]').forEach((el) => {
+            if (!el._x_dataStack) {
+                window.Alpine.initTree(el);
+            }
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountMissedSeasonalNodes);
+    } else {
+        mountMissedSeasonalNodes();
+    }
 }
 
 import './lms.js';
