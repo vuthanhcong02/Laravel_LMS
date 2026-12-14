@@ -27,6 +27,8 @@
                 <x-lms.header-streak-widget />
             @endauth
 
+            <x-lms.seasonal-toggle variant="portal" />
+
             <div x-data="{
                 theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
                 toggle() {

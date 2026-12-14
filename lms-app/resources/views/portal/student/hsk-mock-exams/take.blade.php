@@ -191,6 +191,7 @@
                     <i class="fa-regular fa-clock text-[#e07a5f] text-sm"></i>
                     <span id="exam-timer-display">{{ str_pad($exam->duration, 2, '0', STR_PAD_LEFT) }}:00</span>
                 </div>
+                <x-lms.seasonal-toggle variant="lms" />
                 <!-- Dark Mode Switch -->
                 <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-xl border border-[#e8e2d9] dark:border-[#2d2926] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#201d1b] flex items-center justify-center text-xs transition-colors btn-tactile">
                     <i class="fa-solid fa-moon dark:hidden text-slate-600"></i>
@@ -731,5 +732,6 @@
             }
         }, 1000);
     </script>
+    <x-lms.seasonal-overlay />
 </body>
 </html>

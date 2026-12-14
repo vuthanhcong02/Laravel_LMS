@@ -1,0 +1,54 @@
+@keyframes seasonal-twinkle {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes seasonal-star-glow {
+    0%, 100% {
+        opacity: 0.78;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.seasonal-canvas {
+    contain: strict;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.seasonal-scene {
+    contain: layout style;
+}
+
+.seasonal-light {
+    animation: seasonal-twinkle 2.8s ease-in-out infinite;
+}
+
+.seasonal-light-delay-1 {
+    animation-delay: 0.7s;
+}
+
+.seasonal-light-delay-2 {
+    animation-delay: 1.4s;
+}
+
+.seasonal-light-delay-3 {
+    animation-delay: 2.1s;
+}
+
+.seasonal-star {
+    animation: seasonal-star-glow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-light,
+    .seasonal-star {
+        animation: none;
+    }
+}

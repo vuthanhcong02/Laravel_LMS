@@ -107,6 +107,7 @@
         };
     </script>
 
+    <x-lms.seasonal-overlay />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     @livewireScripts
     @stack('scripts')

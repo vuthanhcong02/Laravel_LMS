@@ -26,6 +26,7 @@
     <div class="max-w-6xl mx-auto p-4 sm:p-6">
         @yield('content')
     </div>
+    <x-lms.seasonal-overlay />
     @stack('scripts')
 </body>
 </html>

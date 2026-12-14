@@ -191,4 +191,6 @@ return [
 
     'paginate_limit' => env('PAGING_LIMIT', 10),
 
+    'seasonal_theme' => env('SEASONAL_THEME', 'christmas'),
+
 ];

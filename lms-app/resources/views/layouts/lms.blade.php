@@ -150,6 +150,7 @@
     @include('components.lms.auth-modal')
     @include('components.lms.contact-modal')
     <x-lms.scroll-top />
+    <x-lms.seasonal-overlay />
     
     @yield('scripts')
 </body>

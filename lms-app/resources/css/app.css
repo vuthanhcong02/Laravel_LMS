@@ -9,6 +9,7 @@
 /* LMS Styles */
 @import './lms.css';
 @import './pinyin.css';
+@import './seasonal.css';
 
 @tailwind base;
 @tailwind components;

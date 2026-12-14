@@ -23,6 +23,7 @@
                 href="{{ route('support.create') }}">{{ __('Hỗ trợ') }}</a>
         </nav>
         <div class="flex gap-3 items-center">
+            <x-lms.seasonal-toggle variant="portal" />
             
             <div x-data="{
                 theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',

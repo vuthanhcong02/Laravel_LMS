@@ -172,6 +172,7 @@
         class="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40">
         <span class="material-symbols-outlined text-[20px]">keyboard_arrow_up</span>
     </button>
+    <x-lms.seasonal-overlay />
 
     <script>
         window.togglePasswordVisibility = function(inputId, btn) {

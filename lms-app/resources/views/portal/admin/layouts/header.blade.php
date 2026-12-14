@@ -20,7 +20,8 @@
             <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
                 href="{{ route('admin.support.index') }}">Support</a>
         </nav>
-        <div class="flex gap-3">
+        <div class="flex gap-3 items-center">
+            <x-lms.seasonal-toggle variant="admin" />
             {{-- Notifications Dropdown --}}
             @php
                 $unreadNotificationsCount = Auth::user()->unreadNotifications->count();
